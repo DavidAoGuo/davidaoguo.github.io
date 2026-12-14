@@ -1,0 +1,191 @@
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("assets/HankenGrotesk-Text.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url("assets/Newsreader-Display.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  --gutter: clamp(24px, 6vw, 72px);
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #33332f;
+  font: 400 1.125rem/1.6 "Hanken Grotesk", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  width: min(53.25rem, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+p, h1 { margin: 0; }
+
+.masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #354133;
+  color: #fff;
+}
+
+.masthead::before, .masthead::after {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  inset: 0;
+}
+
+.masthead::before {
+  inset: -20px;
+  background: url("assets/uva-lawn.jpg") 50% 71.8% / cover no-repeat;
+  filter: blur(5.45px);
+}
+
+.masthead::after {
+  background:
+    linear-gradient(90deg, transparent, rgba(11,16,13,.062) 18%, rgba(11,16,13,.22) 32%, rgba(11,16,13,.22) 58%, rgba(11,16,13,.048) 77%, transparent),
+    linear-gradient(rgba(11,17,12,.055), rgba(11,17,12,.28) 56%, rgba(11,17,12,.225));
+}
+
+.identity {
+  min-height: clamp(17.5rem, 26.55vw, 20rem);
+  padding-block: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 2.0625rem;
+}
+
+.portrait {
+  box-sizing: content-box;
+  width: 10.25rem;
+  height: auto;
+  flex: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+h1 {
+  font: 400 clamp(2.5rem, 4.32vw, 3.125rem)/1.1 Newsreader, Georgia, serif;
+  letter-spacing: -.028em;
+}
+
+.identity p {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  letter-spacing: .006em;
+  margin-top: .375rem;
+}
+
+main {
+  padding-top: clamp(2.5rem, 5.6vh, 4rem);
+  padding-bottom: clamp(2.75rem, 7vh, 5.25rem);
+}
+
+main p {
+  max-width: 41.5em;
+  text-wrap: pretty;
+}
+
+main p + p { margin-top: 1em; }
+
+a {
+  color: #36583b;
+  text-decoration-color: #98a78d;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .19em;
+}
+
+a:hover, a:focus-visible {
+  color: #183c24;
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-top: .9rem;
+}
+
+.links span { color: #74786e; }
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 1.5rem;
+}
+
+footer {
+  margin-top: auto;
+  padding-block: 1.35rem 1.95rem;
+  border-top: 1px solid #dddcd6;
+  font-size: .8375rem;
+  line-height: 1.55;
+  color: #615f58;
+}
+
+footer p { text-wrap: pretty; }
+
+@media (min-width: 40.01rem) and (max-height: 50rem) {
+  .identity { min-height: clamp(16.5rem, 38svh, 19rem); padding-block: 2rem; }
+  main { padding-block: 2.25rem; }
+  footer { padding-block: 1rem 1.35rem; }
+}
+
+@media (max-width: 40rem) {
+  body { font-size: 1.0625rem; line-height: 1.53; }
+  .masthead::before {
+    inset: -10px;
+    background-position: 62% 64%;
+    filter: blur(2.55px);
+  }
+  .masthead::after {
+    background: linear-gradient(rgba(11,17,12,.04), rgba(11,17,12,.33) 56%, rgba(11,17,12,.59));
+  }
+  .identity {
+    min-height: 15.5rem;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 1.1rem;
+    padding-block: 1.875rem 2.0625rem;
+  }
+  .portrait { width: 6.375rem; border-width: 2px; }
+  h1 { font-size: clamp(1.9rem, 8.35vw, 2.25rem); }
+  .identity p { font-size: 1rem; margin-top: .3rem; }
+  main { padding-block: 2rem 2.5rem; }
+  main p + p { margin-top: .9em; }
+  .links { margin-top: .65rem; }
+  footer { padding-block: 1.1rem 1.5rem; font-size: .8rem; }
+}
+
+@media print {
+  body { min-height: auto; color: black; }
+  .masthead { color: black; background: white; }
+  .masthead::before, .masthead::after, footer { display: none; }
+  .identity { min-height: 0; padding-block: 0; }
+  .portrait { width: 6rem; }
+  a { color: inherit; }
+}
